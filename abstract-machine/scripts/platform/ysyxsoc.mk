@@ -1,6 +1,5 @@
 AM_SRCS := riscv/ysyxsoc/start.S \
-           riscv/ysyxsoc/bootloader.S \
-           riscv/ysyxsoc/FSBL.S \
+           riscv/ysyxsoc/SSBL.S \
            riscv/ysyxsoc/printcsr.S \
            riscv/ysyxsoc/trm.c \
            riscv/ysyxsoc/ioe.c \
@@ -15,7 +14,7 @@ AM_SRCS := riscv/ysyxsoc/start.S \
 
 CFLAGS    += -fdata-sections -ffunction-sections -DPLATFORM_YSYXSOC
 LDSCRIPTS += $(AM_HOME)/scripts/ysyxsoc-linker.ld
-# LDFLAGS   += --defsym=_mrom_start=0x20000000 --defsym=_entry_offset=0x0
+LDFLAGS	  += --defsym=_pmem_start=0x30000000 --defsym=_entry_offset=0x0
 LDFLAGS   += --gc-sections -e _start
 # LDFLAGS   += --print-map 
 

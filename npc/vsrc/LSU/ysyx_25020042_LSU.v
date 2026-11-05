@@ -218,7 +218,7 @@ always @(posedge clock) begin
 end
 
 assign wdata = i_src2 << (i_data[1:0] * 8);
-assign wstrb = wmask << i_data[1:0];
+assign wstrb = wmask << (i_data[1:0]);
 
 always @(*) begin
     wen = 1'b0;
