@@ -1,10 +1,10 @@
-From 195eaeaa3075baff52e8d1e197ed1ee08dcb1c52 Mon Sep 17 00:00:00 2001
+From 989d7e3ed5fafbc29f1aed015ea2190df91b2d0b Mon Sep 17 00:00:00 2001
 From: DreamyZonette <lwq2463460061@163.com>
-Date: Thu, 5 Nov 2026 11:05:20 +0800
-Subject: [PATCH] ci
+Date: Thu, 5 Nov 2026 16:04:40 +0800
+Subject: [PATCH 1/2] ci
 
 ---
- Makefile                                     |  16 +-
+ Makefile                                     |  18 +-
  perip/amba/apb_delayer.v                     |  74 ++++
  perip/amba/axi4_delayer.v                    | 125 ++++++
  perip/bitrev/bitrev.v                        |  57 ++-
@@ -26,14 +26,14 @@ Subject: [PATCH] ci
  perip/vga/vga_ctrl.v                         |  75 ++++
  perip/vga/vga_top_apb.v                      | 120 ++++++
  src/Top.scala                                |   2 +-
- 22 files changed, 1722 insertions(+), 87 deletions(-)
+ 22 files changed, 1723 insertions(+), 88 deletions(-)
  create mode 100644 perip/gpio/seg_decoder.v
  create mode 100644 perip/ps2/ps2_keyboard.v
  create mode 100644 perip/spi/rtl/xip.v
  create mode 100644 perip/vga/vga_ctrl.v
 
 diff --git a/Makefile b/Makefile
-index c30262ea..a37884d5 100644
+index 70af8d70..a37884d5 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -11,10 +11,22 @@ $(V_FILE_FINAL): $(SCALA_FILES)
@@ -60,8 +60,12 @@ index c30262ea..a37884d5 100644
  
  verilog: $(V_FILE_FINAL)
  
-@@ -25,4 +37,4 @@ dev-init:
- 	git submodule update --init --recursive
+@@ -22,7 +34,7 @@ clean:
+ 	-rm -rf build/
+ 
+ dev-init:
+-	git submodule update --init --recursive --depth 1
++	git submodule update --init --recursive
  	cd rocket-chip && git apply ../patch/rocket-chip.patch
  
 -.PHONY: verilog clean dev-init
