@@ -1,7 +1,7 @@
-From 8f29123dc9469c0162193e553c0484b7dfa4af65 Mon Sep 17 00:00:00 2001
+From 195eaeaa3075baff52e8d1e197ed1ee08dcb1c52 Mon Sep 17 00:00:00 2001
 From: DreamyZonette <lwq2463460061@163.com>
-Date: Fri, 11 Sep 2026 21:31:02 +0800
-Subject: [PATCH 1/2] ci
+Date: Thu, 5 Nov 2026 11:05:20 +0800
+Subject: [PATCH] ci
 
 ---
  Makefile                                     |  16 +-
@@ -11,7 +11,7 @@ Subject: [PATCH 1/2] ci
  perip/gpio/gpio_top_apb.v                    | 118 +++++-
  perip/gpio/seg_decoder.v                     |  27 ++
  perip/ps2/ps2_keyboard.v                     |  55 +++
- perip/ps2/ps2_top_apb.v                      |  75 ++++
+ perip/ps2/ps2_top_apb.v                      |  61 +++
  perip/psram/efabless/EF_PSRAM_CTRL.v         |  46 ++-
  perip/psram/efabless/EF_PSRAM_CTRL_wb.v      |  82 +++-
  perip/psram/psram.v                          | 144 ++++++-
@@ -26,7 +26,7 @@ Subject: [PATCH 1/2] ci
  perip/vga/vga_ctrl.v                         |  75 ++++
  perip/vga/vga_top_apb.v                      | 120 ++++++
  src/Top.scala                                |   2 +-
- 22 files changed, 1736 insertions(+), 87 deletions(-)
+ 22 files changed, 1722 insertions(+), 87 deletions(-)
  create mode 100644 perip/gpio/seg_decoder.v
  create mode 100644 perip/ps2/ps2_keyboard.v
  create mode 100644 perip/spi/rtl/xip.v
@@ -594,10 +594,10 @@ index 00000000..d1605d85
 +endmodule
 \ No newline at end of file
 diff --git a/perip/ps2/ps2_top_apb.v b/perip/ps2/ps2_top_apb.v
-index 080d38fa..a93d39a2 100644
+index 080d38fa..66fa5e81 100644
 --- a/perip/ps2/ps2_top_apb.v
 +++ b/perip/ps2/ps2_top_apb.v
-@@ -16,4 +16,79 @@ module ps2_top_apb(
+@@ -16,4 +16,65 @@ module ps2_top_apb(
    input         ps2_data
  );
  
@@ -605,19 +605,18 @@ index 080d38fa..a93d39a2 100644
 +localparam READ = 1;
 +
 +reg        read_valid;
-+reg [31:0] read_data;
++reg [7:0] read_data;
 +reg        ack_reg;
-+reg  [3:0] delay_counter;
 +reg        state;
-+reg        hi_read_done;
-+reg        lo_pad;
++reg        read_pad;
 +wire       read_ready;
 +wire [7:0] ps2_read_data;
 +wire       overflow;
 +wire       ps2_active;
 +
 +assign ps2_active = in_psel && in_paddr >= 32'h1001_1000 && in_paddr < 32'h1001_1008;
-+assign in_prdata = read_data;
++assign in_prdata = {24'b0, read_data};
++// assign in_prdata = read_data;
 +assign in_pready = ack_reg;
 +
 +always @(posedge clock) begin
@@ -626,38 +625,25 @@ index 080d38fa..a93d39a2 100644
 +    ack_reg <= 0;
 +    read_valid <= 0;
 +    read_data <= 0;
-+    hi_read_done <= 0;
-+    lo_pad <= 0;
 +  end
 +  else begin
 +    case (state)
 +      IDLE: begin
 +        ack_reg <= 0;
-+        hi_read_done <= 0;
 +        read_valid <= 0;
 +        read_data <= 0;
 +        if (ps2_active && in_penable && !in_pwrite) begin
-+          // $display("ps2_keyboard read state");
++          read_valid <= 1;
 +          state <= READ;
 +        end
 +      end
 +      READ: begin
-+        // $display("read_ready%d", read_ready);
-+        if (read_ready) begin
-+          // $display("ps2_keyboard IDLE state");
-+            read_valid <= 1;
-+          if ((ps2_read_data == 8'hE0 || ps2_read_data == 8'hF0) && !hi_read_done) begin
-+            read_data[15:8] <= ps2_read_data;
-+            hi_read_done <= 1;
-+            // $display("ps2_data hi = %02x", ps2_read_data);
-+          end
-+          else begin
-+            read_data[7:0] <= ps2_read_data;
-+            ack_reg <= 1;
-+            state <= IDLE;
-+            // $display("ps2_data lo = %02x", ps2_read_data);
-+          end
-+        end
++            if (read_ready && read_valid) begin
++              read_data <= ps2_read_data;
++              read_valid <= 0;
++              ack_reg <= 1;
++              state  <= IDLE;
++            end
 +      end
 +    endcase
 +  end
