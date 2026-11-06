@@ -1,7 +1,7 @@
 From b4f50273d4e436abed28cbbc07c4a24408e9a7ad Mon Sep 17 00:00:00 2001
 From: DreamyZonette <lwq2463460061@163.com>
 Date: Thu, 5 Nov 2026 16:06:13 +0800
-Subject: [PATCH 2/2] fix makefike
+Subject: [PATCH 2/3] fix makefike
 
 ---
  Makefile | 2 +-

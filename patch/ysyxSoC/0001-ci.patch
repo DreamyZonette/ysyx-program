@@ -1,7 +1,7 @@
 From 989d7e3ed5fafbc29f1aed015ea2190df91b2d0b Mon Sep 17 00:00:00 2001
 From: DreamyZonette <lwq2463460061@163.com>
 Date: Thu, 5 Nov 2026 16:04:40 +0800
-Subject: [PATCH 1/2] ci
+Subject: [PATCH 1/3] ci
 
 ---
  Makefile                                     |  18 +-
