@@ -37,14 +37,15 @@ endif
 
 INCLUDES = $(addprefix -I, $(INC_PATH))
 CFLAGS :=  
-CFLAGS += $(INCLUDES)  -Wno-deprecated
-CFLAGS +=  -fpermissive -DTOP_NAME="\"V$(TOP_NAME)\""
-VFLAGS :=  --cc --exe --build -j 0 --trace-fst  --autoflush
+CFLAGS += $(INCLUDES)  -Wno-deprecated -Wno-missing-field-initializers -Wno-type-limits -Wno-unused-function
+CFLAGS +=  -fpermissive -DTOP_NAME="\"V$(TOP_NAME)\"" 
+VFLAGS :=  --cc --exe --build -j 0  --autoflush  
 VFLAGS += --top-module $(TOP_NAME) 
-VFLAGS += --Mdir $(BUILD_DIR)/obj_dir -Wno-TIMESCALEMOD
+VFLAGS += --Mdir $(BUILD_DIR)/obj_dir -Wno-TIMESCALEMOD 
 NVBOARD_FLAGS :=  -MMD -O3
 # NVBOARD_FLAGS :=  -MMD -O3 --x-assign fast --x-initial fast --noassert
 LDFLAGS += -lreadline -ltinfo -lSDL2
+LDFLAGS += -flto
 # LDFLAGS := -LDFLAGS "-lreadline -ltinfo -lSDL2"
 # LDFLAGS += -LDFLAGS -lSDL2
 BATCH ?= 1
@@ -95,6 +96,10 @@ endif
 
 ifeq ($(CONFIG_FTRACE),1)
 	ARGS += -e $(ELF)
+endif
+
+ifeq ($(CONFIG_WAVE),1)
+	VFLAGS +=  --trace-fst
 endif
 
 ifeq ($(CONFIG_DIFFTEST),1)

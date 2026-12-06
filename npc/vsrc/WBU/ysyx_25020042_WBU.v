@@ -97,9 +97,9 @@ module ysyx_25020042_WBU(
     //     end
     // end
 
-    reg [31:0] pc;
-    reg [31:0] instruction_data;
-    reg        instruction_done;
+    reg [31:0] pc/*verilator public_flat_rw*/;
+    reg [31:0] instruction_data/*verilator public_flat_rw*/;
+    reg        instruction_done/*verilator public_flat_rw*/;
     always @(posedge clock) begin
         if (reset) begin
             pc <= 0;

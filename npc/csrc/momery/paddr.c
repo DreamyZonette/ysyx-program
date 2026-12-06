@@ -99,14 +99,14 @@ static void out_of_bound(paddr_t addr) {
 extern "C" int pmem_read(int addr, int len) {
   addr = paddr_t(addr) & 0xfffffffc;
   uint32_t ret;
-  if (addr >= SERIAL_PORT_LEFT && addr <= SERIAL_PORT_RIGHT || \
-      addr >= RTC_ADDR_LEFT && addr <= RTC_ADDR_RIGHT || \
-      addr >= I8042_DATA_ADDR_LEFT && addr <= I8042_DATA_ADDR_RIGHT || \
-      addr >= VGA_CTL_ADDR_LEFT && addr <= VGA_CTL_ADDR_RIGHT || \
-      addr >= AUDIO_CTL_ADDR_LEFT && addr <= AUDIO_CTL_ADDR_RIGHT || \
-      addr >= SDCARD_CTL_ADDR_LEFT && addr <= SDCARD_CTL_ADDR_RIGHT || \
-      addr >= SB_ADDR_LEFT && addr <= SB_ADDR_RIGHT || \
-      addr >= FB_ADDR_LEFT && addr <= FB_ADDR_RIGHT) { 
+  if ((addr >= SERIAL_PORT_LEFT && addr <= SERIAL_PORT_RIGHT) || \
+      (addr >= RTC_ADDR_LEFT && addr <= RTC_ADDR_RIGHT) || \
+      (addr >= I8042_DATA_ADDR_LEFT && addr <= I8042_DATA_ADDR_RIGHT) || \
+      (addr >= VGA_CTL_ADDR_LEFT && addr <= VGA_CTL_ADDR_RIGHT) || \
+      (addr >= AUDIO_CTL_ADDR_LEFT && addr <= AUDIO_CTL_ADDR_RIGHT) || \
+      (addr >= SDCARD_CTL_ADDR_LEFT && addr <= SDCARD_CTL_ADDR_RIGHT) || \
+      (addr >= SB_ADDR_LEFT && addr <= SB_ADDR_RIGHT) || \
+      (addr >= FB_ADDR_LEFT && addr <= FB_ADDR_RIGHT)) { 
     ret = mmio_read(addr, len);
   }
   else{
@@ -158,14 +158,14 @@ extern "C" void pmem_write(int addr, int len, int data) {
   }
   // printf("len = %d\n", len);
   
-  if(addr >= SERIAL_PORT_LEFT && addr <= SERIAL_PORT_RIGHT || \
-      addr >= RTC_ADDR_LEFT && addr <= RTC_ADDR_RIGHT || \
-      addr >= I8042_DATA_ADDR_LEFT && addr <= I8042_DATA_ADDR_RIGHT || \
-      addr >= VGA_CTL_ADDR_LEFT && addr <= VGA_CTL_ADDR_RIGHT || \
-      addr >= AUDIO_CTL_ADDR_LEFT && addr <= AUDIO_CTL_ADDR_RIGHT || \
-      addr >= SDCARD_CTL_ADDR_LEFT && addr <= SDCARD_CTL_ADDR_RIGHT || \
-      addr >= SB_ADDR_LEFT && addr <= SB_ADDR_RIGHT || \
-      addr >= FB_ADDR_LEFT && addr <= FB_ADDR_RIGHT){
+  if((addr >= SERIAL_PORT_LEFT && addr <= SERIAL_PORT_RIGHT) || \
+      (addr >= RTC_ADDR_LEFT && addr <= RTC_ADDR_RIGHT) || \
+      (addr >= I8042_DATA_ADDR_LEFT && addr <= I8042_DATA_ADDR_RIGHT) || \
+      (addr >= VGA_CTL_ADDR_LEFT && addr <= VGA_CTL_ADDR_RIGHT) || \
+      (addr >= AUDIO_CTL_ADDR_LEFT && addr <= AUDIO_CTL_ADDR_RIGHT) || \
+      (addr >= SDCARD_CTL_ADDR_LEFT && addr <= SDCARD_CTL_ADDR_RIGHT) || \
+      (addr >= SB_ADDR_LEFT && addr <= SB_ADDR_RIGHT) || \
+      (addr >= FB_ADDR_LEFT && addr <= FB_ADDR_RIGHT)){
     // putchar(char(data));
     mmio_write(addr, len, wdata);
     // printf("串口传出数据%08x\n", data);

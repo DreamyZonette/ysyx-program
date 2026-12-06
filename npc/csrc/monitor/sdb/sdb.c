@@ -92,8 +92,9 @@ static int cmd_x (char *args){
         return 1;
     }
   #ifdef PLATFORM_YSYXSOC
-    	if (addr < CONFIG_MROM_BASE || addr >= CONFIG_MROM_BASE + CONFIG_MROM_SIZE &&
-          addr < CONFIG_FLASH_BASE || addr >= CONFIG_FLASH_BASE + CONFIG_FLASH_SIZE) {
+    	if ((addr < CONFIG_MROM_BASE) || 
+      (addr >= CONFIG_MROM_BASE + CONFIG_MROM_SIZE && addr < CONFIG_FLASH_BASE) || 
+      (addr >= CONFIG_FLASH_BASE + CONFIG_FLASH_SIZE)) {
 		printf("Invalid address\n");
 		printf("Address is out of range\n");
 		return 0;

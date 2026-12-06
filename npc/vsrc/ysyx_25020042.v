@@ -173,7 +173,7 @@ assign io_slave_rid = 4'b0;
     wire [31:0] ifu_to_idu_pc_data;
     wire [31:0] idu_to_exu_pc_data;
     wire [31:0] exu_to_lsu_pc_data;
-    wire [31:0] lsu_to_wbu_pc_data;
+    wire [31:0] lsu_to_wbu_pc_data/*verilator public_flat_rw*/;
     wire [4:0]  wbu_rd;
     wire [31:0] exu_to_lsu_csr_data;
     wire [31:0] lsu_to_wbu_csr_data;
@@ -868,7 +868,7 @@ ysyx_25020042_WBU WBU_u (
     );
 
 `ifdef VERILATOR
-    reg [31:0] wbu_next_pc;
+    reg [31:0] wbu_next_pc/*verilator public_flat_rw*/;
     always @(posedge clock) begin
         if (reset) begin
             wbu_next_pc <= 32'h80000000;

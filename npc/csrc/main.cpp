@@ -74,14 +74,14 @@ void npc_engine_start() {
     step_and_dump_wave();
 }
 
-static void reset(int n) {
-  top->reset = 1;
-  while (n -- > 0) {
-    top->clock = 0; top->eval();
-    top->clock = 1; top->eval();
-  }
-  top->reset = 0;
-}
+// static void reset(int n) {
+//   top->reset = 1;
+//   while (n -- > 0) {
+//     top->clock = 0; top->eval();
+//     top->clock = 1; top->eval();
+//   }
+//   top->reset = 0;
+// }
 
 int main(int argc, char *argv[]){
     Verilated::commandArgs(argc, argv);

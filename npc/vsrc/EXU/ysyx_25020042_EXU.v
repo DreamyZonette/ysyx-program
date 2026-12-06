@@ -254,9 +254,9 @@ end
             5'b00100:  // bne
                 B_jump_signal = equal ? 1'b0 : 1'b1;
             5'b00101:  // bge
-                B_jump_signal = unsign_less ? 1'b0 : 1'b1;
+                B_jump_signal = sign_less ? 1'b0 : 1'b1;
             5'b00110:  // bgeu
-                B_jump_signal = sign_less ? 1'b0 : 1'b1;   
+                B_jump_signal = unsign_less ? 1'b0 : 1'b1;   
             5'b00111:  // blt
                 B_jump_signal = sign_less ? 1'b1 : 1'b0;          
             5'b01000:  // bltu
