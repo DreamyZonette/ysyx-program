@@ -39,7 +39,7 @@ INCLUDES = $(addprefix -I, $(INC_PATH))
 CFLAGS :=  
 CFLAGS += $(INCLUDES)  -Wno-deprecated -Wno-missing-field-initializers -Wno-type-limits -Wno-unused-function
 CFLAGS +=  -fpermissive -DTOP_NAME="\"V$(TOP_NAME)\"" 
-VFLAGS :=  --cc --exe --build -j 0  --autoflush  
+VFLAGS :=  --cc --exe --build -j 0  --autoflush  -03
 VFLAGS += --top-module $(TOP_NAME) 
 VFLAGS += --Mdir $(BUILD_DIR)/obj_dir -Wno-TIMESCALEMOD 
 NVBOARD_FLAGS :=  -MMD -O3
